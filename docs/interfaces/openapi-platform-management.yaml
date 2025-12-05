@@ -1,0 +1,205 @@
+openapi: 3.0.3
+info:
+  title: Spotlight - Platform Management API
+  version: 1.0.0
+  description: Manage and retrieve event, venue, and ticket data for Spotlight.
+servers:
+  - url: https://platform.spotlight.at/v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: https
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Event:
+      type: object
+      required: [id, title, startAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        venueId:
+          type: string
+          format: uuid
+        startAt:
+          type: string
+          format: date-time
+        endAt:
+          type: string
+          format: date-time
+    TicketType:
+      type: object
+      required: [id, name, price]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        price:
+          type: integer
+          minimum: 0
+        currency:
+          type: string
+          example: EUR
+security:
+  - bearerAuth: []
+paths:
+  /events:
+    get:
+      summary: List available events
+      operationId: listEvents
+      tags: [events]
+      parameters:
+        - name: q
+          in: query
+          description: Filter events by name or keyword
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: per_page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Paginated list of events
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Event'
+                  page:
+                    type: integer
+                  per_page:
+                    type: integer
+              examples:
+                sample:
+                  value:
+                    items:
+                      - id: "11111111-1111-1111-1111-111111111111"
+                        title: "Indie Music Festival"
+                        startAt: "2025-11-01T18:00:00Z"
+                        endAt: "2025-11-01T23:00:00Z"
+                    page: 1
+                    per_page: 20
+  /events/{eventId}:
+    get:
+      summary: Get event details including ticket types
+      operationId: getEvent
+      tags: [events]
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Event details with available ticket types
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  event:
+                    $ref: '#/components/schemas/Event'
+                  ticketTypes:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TicketType'
+        '404':
+          description: Event not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: './schemas/problem.json#/Problem'
+
+  /events/{eventId}/reserve:
+    post:
+      summary: Reserve tickets for an event
+      operationId: reserveTickets
+      tags: [tickets]
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ticketTypeId, quantity]
+              properties:
+                ticketTypeId:
+                  type: string
+                  format: uuid
+                quantity:
+                  type: integer
+                  minimum: 1
+            examples:
+              reserve:
+                value:
+                  ticketTypeId: "tt-1"
+                  quantity: 2
+      responses:
+        '200':
+          description: Tickets reserved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reservedId:
+                    type: string
+                    format: uuid
+                  expiresAt:
+                    type: string
+                    format: date-time
+                  remaining:
+                    type: integer
+              examples:
+                ok:
+                  value:
+                    reservedId: "rsv-123"
+                    expiresAt: "2025-11-01T12:30:00Z"
+                    remaining: 48
+        '409':
+          description: Conflict — not enough tickets available
+          content:
+            application/problem+json:
+              schema:
+                $ref: './schemas/problem.json#/Problem'
+              examples:
+                conflict:
+                  value:
+                    type: "https://example.com/probs/no-inventory"
+                    title: "Insufficient inventory"
+                    status: 409
+                    detail: "Only 1 ticket left for type tt-1"
+        '400':
+          description: Invalid request format
+        '401':
+          description: Unauthorized

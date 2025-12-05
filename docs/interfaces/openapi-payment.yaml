@@ -1,0 +1,71 @@
+openapi: 3.1.1
+info: 
+  title: Spotlight - Payment API
+  version: 1.0.0
+  description: Handles purchase requests from users when buying event tickets.
+  contact: 
+    name: Levian Kolly
+    email: kollyl@edu.htl-villach.at
+  license: 
+    name: Apache 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+servers: 
+    - url:  payment.spotlight.at/v1
+components:
+  securitySchemes: 
+    api_key: 
+      type: apiKey
+      in: header
+      name: X-API-KEY
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /orders:
+    post: 
+      summary: Buy event tickets.
+      description: Offer payment page to a user for a certain ticket and amount.
+      operationId: createOrder
+      tags: 
+        -  purchase
+      security: 
+        - api_key: []
+        - bearerAuth: []
+      responses: 
+        '201':
+          description: Order created successfully.
+          content: 
+            application/json: 
+              schema: 
+                type: object
+                properties: 
+                  chechoutURL: 
+                    type: string
+                    format: uri
+                    description: URL where the user can complete the payment.
+        '400':
+          description: Missing or invalid parameters.
+        '401':
+          description: Unauthorized request.
+      parameters: 
+        - name: ticketID
+          in: query
+          description: ID of the ticket to be purchased.
+          required: true
+          schema: 
+            type: string
+            format: uuid
+        - name: amount
+          in: query
+          description: Number of tickets to purchase.
+          required: true
+          schema: 
+            type: integer
+            minimum: 1
+            default: 1
+
+tags: 
+  - name:  purchase
+    description: Purchasing operations for event tickets.
+

@@ -1,0 +1,97 @@
+openapi: 3.1.1
+info: 
+  title: Spotlight - Payment API
+  version: 1.0.0
+  description: Handles purchase requests from users when buying event tickets.
+  contact: 
+    name: Michael Stampfer
+    email: stampfem@edu.htl-villach.at
+  license: 
+    name: Apache 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+  servers: 
+    - url:  users.spotlight.at/auth
+components:
+  securitySchemes: 
+    api_key: 
+      type: apiKey
+      in: header
+      name: X-API-KEY
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /login:
+    post: 
+      summary: Authenticate user and issue tokens.
+      description: Validates user credentials and returns JWT token.
+      operationId: logInUser
+      tags: 
+        -  auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses: 
+        '200':
+          description: Login was successfull.
+          content:
+            application/json: 
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '401':
+          description: Credentails invalid
+
+  /token/verify:
+    post:
+      summary: verify a JWT token.
+      description: Validates the provided JWT access token.
+      operationId: verifyToken
+      tags:
+        - auth
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+        description: Token is valid.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyResponse'
+        '401':
+          description: invalid or expired token
+  /Token/refresh:
+    post:
+      summary: Refreshes access token
+      description: request a new access token using a valid refresh token.
+      operationId: refreshToken
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refreshToken:
+                  type: string
+                  description: Refreshes Token to request a new acces token
+              required:
+                - refreshToken
+      responses:
+        '200':
+          description: Token refresh successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '401':
+          description: invalid or expired refreshToken
+
+tags:
+  - name: auth
+    description: Authentication and user Authentication

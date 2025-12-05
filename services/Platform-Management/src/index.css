@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 250 100% 98%;
+    --foreground: 250 15% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 250 15% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 250 15% 10%;
+
+    --primary: 265 85% 48%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 220 90% 56%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 250 20% 94%;
+    --muted-foreground: 250 10% 45%;
+
+    --accent: 265 85% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 250 20% 88%;
+    --input: 250 20% 88%;
+    --ring: 265 85% 48%;
+
+    --radius: 0.75rem;
+    
+    --gradient-primary: linear-gradient(135deg, hsl(265 85% 48%) 0%, hsl(220 90% 56%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(265 85% 38%) 0%, hsl(220 90% 46%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(265 85% 98%) 0%, hsl(220 90% 98%) 100%);
+    
+    --shadow-glass: 0 8px 32px 0 rgba(106, 17, 203, 0.1);
+    --shadow-glow: 0 0 40px hsla(265, 85%, 48%, 0.3);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 250 30% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 250 25% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 250 25% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 265 85% 58%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 220 90% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 250 20% 18%;
+    --muted-foreground: 250 10% 65%;
+
+    --accent: 265 85% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 250 20% 20%;
+    --input: 250 20% 20%;
+    --ring: 265 85% 58%;
+    
+    --gradient-primary: linear-gradient(135deg, hsl(265 85% 58%) 0%, hsl(220 90% 60%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(265 85% 48%) 0%, hsl(220 90% 50%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(265 85% 12%) 0%, hsl(220 90% 12%) 100%);
+    
+    --shadow-glass: 0 8px 32px 0 rgba(106, 17, 203, 0.3);
+    --shadow-glow: 0 0 40px hsla(265, 85%, 58%, 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}

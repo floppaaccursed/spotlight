@@ -1,0 +1,119 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.0.4 Chrome/120.0.6099.109 Electron/28.1.0 Safari/537.36" modified="2025-10-17T12:49:22.279Z" etag="TR4FbMloZ7Gjqi5fqmiI" version="24.0.4" type="device">
+  <diagram name="Seite-1" id="-vtTfC76hwY09A-EQmhg">
+    <mxGraphModel dx="1050" dy="621" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-2" value="Payment" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;" parent="1" vertex="1">
+          <mxGeometry x="470" y="410" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-4" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=default;" parent="1" vertex="1">
+          <mxGeometry x="435" y="448" width="160" height="242" as="geometry" />
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-5" value="&lt;b&gt;&lt;u&gt;Webpage&lt;/u&gt;&lt;/b&gt;&lt;div&gt;payment.spotlight.local&lt;/div&gt;&lt;div&gt;Payment form&lt;/div&gt;&lt;div&gt;Paypal integration&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="435" y="448" width="160" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-6" value="&lt;b&gt;&lt;u&gt;Payment DB&lt;/u&gt;&lt;/b&gt;&lt;div&gt;Payment Info per User&lt;/div&gt;&lt;div&gt;Payment history&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="435" y="570" width="160" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-8" value="&lt;b&gt;&lt;u&gt;Order request&lt;/u&gt;&lt;/b&gt;&lt;div&gt;User X orders product Y&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;User Info&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Prodcut ID&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Amount&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="300" y="280" width="150" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-9" value="Order" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;" parent="1" vertex="1">
+          <mxGeometry x="815" y="410" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-10" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=default;" parent="1" vertex="1">
+          <mxGeometry x="765" y="448" width="160" height="242" as="geometry" />
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-11" value="&lt;div&gt;&lt;b&gt;&lt;u&gt;Email Service&lt;/u&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;Sends ticket to user&#39;s email&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="765" y="448" width="160" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-13" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="Q70fmTBxsaycuQZtzxG8-5" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="605" y="509.5" as="sourcePoint" />
+            <mxPoint x="765" y="508.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-14" value="&lt;b&gt;&lt;u&gt;Order confirmation&lt;/u&gt;&lt;/b&gt;&lt;div&gt;User X orders product Y&lt;/div&gt;&lt;div&gt;User ID&lt;/div&gt;&lt;div&gt;Prodcut ID&lt;/div&gt;&lt;div&gt;Amount&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="605" y="410" width="150" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="I6U2kPPN42uodceBHZgz-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="Q70fmTBxsaycuQZtzxG8-15" target="Q70fmTBxsaycuQZtzxG8-16" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-15" value="Product Catalog" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="435" y="150" width="155" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-16" value="&lt;u style=&quot;font-weight: bold;&quot;&gt;User Management&lt;/u&gt;&lt;br&gt;Authenticates the user" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="805" y="160" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-17" value="" style="endArrow=classic;html=1;rounded=1;exitX=0.917;exitY=-0.005;exitDx=0;exitDy=0;exitPerimeter=0;curved=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" parent="1" source="Q70fmTBxsaycuQZtzxG8-5" target="Q70fmTBxsaycuQZtzxG8-16" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="645" y="380" as="sourcePoint" />
+            <mxPoint x="675" y="310" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="582" y="310" />
+              <mxPoint x="685" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-18" value="&lt;b&gt;&lt;u&gt;Validate User&lt;/u&gt;&lt;/b&gt;&lt;div&gt;Validates access&lt;br&gt;token&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="480" y="305" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-19" value="" style="endArrow=none;html=1;rounded=1;curved=0;entryX=0.136;entryY=1.025;entryDx=0;entryDy=0;entryPerimeter=0;endFill=0;startArrow=classic;startFill=1;" parent="1" target="Q70fmTBxsaycuQZtzxG8-15" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="456" y="450" as="sourcePoint" />
+            <mxPoint x="718" y="360" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="455" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-22" value="" style="endArrow=classic;html=1;rounded=0;entryX=1;entryY=1;entryDx=0;entryDy=0;" parent="1" target="Q70fmTBxsaycuQZtzxG8-16" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="775" y="440" as="sourcePoint" />
+            <mxPoint x="825" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-23" value="Request user e-mail" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="860" y="320" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-26" value="" style="endArrow=classic;html=1;rounded=1;exitX=1;exitY=0;exitDx=0;exitDy=0;curved=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" parent="1" source="Q70fmTBxsaycuQZtzxG8-11" target="Q70fmTBxsaycuQZtzxG8-15" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="853" y="586" as="sourcePoint" />
+            <mxPoint x="620" y="90" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1200" y="440" />
+              <mxPoint x="1200" y="290" />
+              <mxPoint x="1200" y="110" />
+              <mxPoint x="640" y="120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Q70fmTBxsaycuQZtzxG8-27" value="Request Ticket" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1080" y="400" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="fqTJFCs0ukEqbdyUmiC8-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="fqTJFCs0ukEqbdyUmiC8-2" target="Q70fmTBxsaycuQZtzxG8-15" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fqTJFCs0ukEqbdyUmiC8-2" value="" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="230" y="170" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="fqTJFCs0ukEqbdyUmiC8-6" value="Buys Ticket" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="300" y="160" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="I6U2kPPN42uodceBHZgz-2" value="&lt;b&gt;&lt;u&gt;Ticket DB&lt;/u&gt;&lt;/b&gt;&lt;div&gt;Title, description, price, location, date, available...&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="435" y="28" width="155" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="I6U2kPPN42uodceBHZgz-5" value="Request User" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="590" y="200" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="obXnf3Qu2ZRMXHC4P_td-1" value="&lt;u style=&quot;font-weight: bold;&quot;&gt;UserDb&lt;br&gt;&lt;/u&gt;Stores and provides user data" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="925" y="160" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="obXnf3Qu2ZRMXHC4P_td-2" value="&lt;div style=&quot;text-wrap: nowrap;&quot;&gt;&lt;b&gt;&lt;u&gt;Validating User&lt;/u&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-wrap: nowrap;&quot;&gt;sends Credentials&lt;/div&gt;&lt;div style=&quot;text-wrap: nowrap;&quot;&gt;recieves access token&lt;/div&gt;&lt;div style=&quot;text-wrap: nowrap;&quot;&gt;refresh token&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="640" y="130" width="135" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
